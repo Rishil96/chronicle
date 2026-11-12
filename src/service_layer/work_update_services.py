@@ -3,7 +3,7 @@ This module contains all operations to be performed on the Chronicle Daily updat
 """
 from datetime import date, datetime, timedelta
 
-from sqlalchemy import select
+from sqlalchemy import select, or_
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
@@ -126,3 +126,13 @@ def get_filtered_work_updates(session: Session,
     # Step 5: Execute query and return list of work updates
     filtered_work_updates_list = session.execute(stmt.order_by(WorkUpdates.created_at.desc())).scalars().all()
     return list(filtered_work_updates_list)
+
+
+def search_work_updates(session: Session, query: str) -> list[WorkUpdates]:
+    """
+    Service layer function to search work updates
+    """
+    search_table = select(WorkUpdates).join(Topics)
+    search_stmt = search_table.where(or_(WorkUpdates.description.ilike(f"%{query}%"), Topics.topic_name.ilike(f"%{query}%"))).order_by(WorkUpdates.created_at.desc()).limit(100)
+    search_results = session.execute(search_stmt).scalars().all()
+    return list(search_results)
