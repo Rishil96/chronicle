@@ -30,6 +30,6 @@ def search_page(request: Request, db: Annotated[Session, Depends(get_db)], q: st
         name="search.html",
         context={
             "q": q,
-            "search_results": search_results,
+            "updates_list": search_results,
         },
     )
