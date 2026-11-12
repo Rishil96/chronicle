@@ -10,6 +10,7 @@ from starlette.middleware.sessions import SessionMiddleware
 from src.api import (
     auth_router,
     filter_router,
+    search_router,
     topic_router,
     user_router,
     work_update_router,
@@ -28,6 +29,7 @@ app = FastAPI()
 # Add APIRouters
 app.include_router(auth_router)
 app.include_router(filter_router)
+app.include_router(search_router)
 app.include_router(topic_router)
 app.include_router(user_router)
 app.include_router(work_update_router)
