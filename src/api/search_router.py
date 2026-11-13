@@ -25,6 +25,17 @@ def search_page(request: Request, db: Annotated[Session, Depends(get_db)], q: st
         search_results = search_work_updates(session=db, query=q)
         search_results = [result.to_dict() for result in search_results]
         search_results = sort_work_updates_by_date(search_results)
+    # Check if request is via HTMX
+    is_htmx = bool(request.headers.get("HX-Request"))
+    if is_htmx:
+        return templates.TemplateResponse(
+            request=request,
+            name="_search_results.html",
+            context={
+                "q": q,
+                "updates_list": search_results,
+            }
+        )
     return templates.TemplateResponse(
         request=request,
         name="search.html",
