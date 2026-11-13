@@ -3,7 +3,7 @@ This module contains all operations to be performed on the Chronicle Daily updat
 """
 from datetime import date, datetime, timedelta
 
-from sqlalchemy import select, or_
+from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
@@ -132,7 +132,13 @@ def search_work_updates(session: Session, query: str) -> list[WorkUpdates]:
     """
     Service layer function to search work updates
     """
+    # Step 1: Create similarity scores of query with work update and topic name
+    description_score = func.word_similarity(query, WorkUpdates.description)
+    topic_score = func.word_similarity(query, Topics.topic_name)
+    # Step 2: Use the greater of 2 similarity scores to retrieve results
+    best_score = func.greatest(description_score, topic_score)
+    # Step 3: SQL Statement for fuzzy search
     search_table = select(WorkUpdates).join(Topics)
-    search_stmt = search_table.where(or_(WorkUpdates.description.ilike(f"%{query}%"), Topics.topic_name.ilike(f"%{query}%"))).order_by(WorkUpdates.created_at.desc()).limit(100)
+    search_stmt = search_table.where(best_score >= 0.4).order_by(best_score.desc(), WorkUpdates.created_at.desc()).limit(100)
     search_results = session.execute(search_stmt).scalars().all()
     return list(search_results)
