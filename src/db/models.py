@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, String, Text, func
+from sqlalchemy import Boolean, DateTime, ForeignKey, Index, String, Text, func
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 from src.config import IST
@@ -36,6 +36,7 @@ class Topics(Base):
 
 class WorkUpdates(Base):
     __tablename__ = "work_updates"
+    __table_args__ = (Index("ix_work_updates_description_trgm", "description", postgresql_using="gin", postgresql_ops={"description": "gin_trgm_ops"}),)
     id: Mapped[int] = mapped_column(primary_key=True)
     topic_id: Mapped[int] = mapped_column(ForeignKey('topics.id'), nullable=False)
     description: Mapped[str] = mapped_column(Text, nullable=False)

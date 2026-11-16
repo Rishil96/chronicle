@@ -1,0 +1,13 @@
+<!-- Condition 1: Empty query -->
+{% if not q %}
+    <p class="text-brand italic text-center mt-8 text-lg">Type a keyword to search updates.</p>
+<!-- Condition 2: Query shorter than 3 characters -->
+{% elif q | length < 3 %}
+    <p class="text-brand italic text-center mt-8 text-lg">Type at least 3 characters to search.</p>
+<!-- Condition 3: No match found for query -->
+{% elif not updates_list %}
+    <p class="text-brand italic text-center mt-8 text-lg">No updates match your search.</p>
+<!-- Condition 4: Query results -->
+{% else %}
+    {% include '_update_results.html' %}
+{% endif %}

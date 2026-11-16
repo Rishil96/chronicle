@@ -59,7 +59,7 @@ def filter_work_updates(
         updates_list = sort_work_updates_by_date(updates_list)
         return templates.TemplateResponse(
             request=request,
-            name="_filter_results.html",
+            name="_update_results.html",
             context={
                 "updates_list": updates_list,
                 "no_filters": True,
@@ -92,6 +92,6 @@ def filter_work_updates(
     updates_list = sort_work_updates_by_date(updates_list)
     return templates.TemplateResponse(
         request=request,
-        name="_filter_results.html",
+        name="_update_results.html",
         context={"updates_list": updates_list, "no_filters": False, "message": ""},
     )
