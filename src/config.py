@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     access_token_expire_minutes: int
     work_update_history_days: int
     recency_hours: int
+    cookie_secure: bool = False
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     @property

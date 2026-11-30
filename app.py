@@ -90,7 +90,7 @@ async def auth_middleware(request: Request, call_next):
     return response
 
 
-app.add_middleware(SessionMiddleware, secret_key=settings.jwt_secret_key)   # noqa
+app.add_middleware(SessionMiddleware, secret_key=settings.jwt_secret_key, https_only=settings.cookie_secure)   # noqa
 
 
 @app.get("/")
