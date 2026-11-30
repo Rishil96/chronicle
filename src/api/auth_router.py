@@ -3,6 +3,7 @@ from fastapi.responses import RedirectResponse
 from sqlalchemy.orm import Session
 
 from src.auth import create_access_token, verify_password
+from src.config import settings
 from src.db import Users, get_db
 from src.logger import logger
 from src.service_layer import get_user_by_email
@@ -57,7 +58,7 @@ def login_user(request: Request, email: str = Form(), password: str = Form(), se
         url="/",
         status_code=status.HTTP_303_SEE_OTHER
     )
-    response.set_cookie(key="access_token", value=access_token, httponly=True, samesite="lax")
+    response.set_cookie(key="access_token", value=access_token, httponly=True, samesite="lax", secure=settings.cookie_secure)
     return response
 
 
