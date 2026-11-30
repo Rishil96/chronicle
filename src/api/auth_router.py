@@ -71,5 +71,5 @@ def logout():
         url="/auth/login",
         status_code=status.HTTP_303_SEE_OTHER
     )
-    response.delete_cookie(key="access_token")
+    response.delete_cookie(key="access_token", secure=settings.cookie_secure, httponly=True, samesite="lax")
     return response
